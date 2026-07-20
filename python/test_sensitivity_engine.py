@@ -8,6 +8,7 @@ result = engine.run(
 
     discount_factor=0.3855,
 
+ 
     wacc_values=[
         0.09,
         0.10,
@@ -15,6 +16,7 @@ result = engine.run(
         0.12,
     ],
 
+    
     terminal_growth_values=[
         0.02,
         0.03,

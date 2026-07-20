@@ -1,4 +1,4 @@
-from src1.valuation.terminal_value import TerminalValue
+from titan.valuation.terminal_value import TerminalValue
 
 engine = TerminalValue()
 
