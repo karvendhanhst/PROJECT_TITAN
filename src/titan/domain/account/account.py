@@ -1,164 +1,106 @@
 """
-Project Titan
-
 Canonical financial accounts used throughout Titan.
-"""
 
-from __future__ import annotations
+These accounts provide a standardized vocabulary for financial
+statement parsing, analytics, forecasting, and valuation.
+"""
 
 from enum import Enum
 
 
 class Account(str, Enum):
-    """
-    Canonical financial accounts.
+    """Canonical financial accounts."""
 
-    These identifiers remain stable regardless of how companies
-    label financial statement line items.
-    """
+    # ---------- Income Statement ----------
 
-    # ------------------------------------------------------------------
-    # Income Statement
-    # ------------------------------------------------------------------
+    REVENUE = "revenue"
+    OTHER_INCOME = "other_income"
 
-    REVENUE = "REVENUE"
+    COST_OF_GOODS_SOLD = "cost_of_goods_sold"
 
-    OTHER_OPERATING_INCOME = "OTHER_OPERATING_INCOME"
+    GROSS_PROFIT = "gross_profit"
 
-    OTHER_INCOME = "OTHER_INCOME"
+    SELLING_GENERAL_ADMINISTRATIVE = "selling_general_administrative"
 
-    COST_OF_GOODS_SOLD = "COST_OF_GOODS_SOLD"
+    RESEARCH_AND_DEVELOPMENT = "research_and_development"
 
-    EMPLOYEE_BENEFITS = "EMPLOYEE_BENEFITS"
+    OPERATING_EXPENSES = "operating_expenses"
 
-    DEPRECIATION_AND_AMORTIZATION = (
-        "DEPRECIATION_AND_AMORTIZATION"
-    )
+    OPERATING_PROFIT = "operating_profit"
 
-    FINANCE_COST = "FINANCE_COST"
+    EBITDA = "ebitda"
 
-    OPERATING_EXPENSES = "OPERATING_EXPENSES"
+    DEPRECIATION_AND_AMORTIZATION = "depreciation_and_amortization"
 
-    EBITDA = "EBITDA"
+    EBIT = "ebit"
 
-    EBIT = "EBIT"
+    FINANCE_COST = "finance_cost"
 
-    PROFIT_BEFORE_TAX = "PROFIT_BEFORE_TAX"
+    PROFIT_BEFORE_TAX = "profit_before_tax"
 
-    TAX_EXPENSE = "TAX_EXPENSE"
+    TAX_EXPENSE = "tax_expense"
 
-    NET_INCOME = "NET_INCOME"
+    NET_INCOME = "net_income"
 
-    EARNINGS_PER_SHARE_BASIC = (
-        "EARNINGS_PER_SHARE_BASIC"
-    )
+    EPS_BASIC = "eps_basic"
 
-    EARNINGS_PER_SHARE_DILUTED = (
-        "EARNINGS_PER_SHARE_DILUTED"
-    )
-        # ------------------------------------------------------------------
-    # Balance Sheet - Assets
-    # ------------------------------------------------------------------
+    EPS_DILUTED = "eps_diluted"
 
-    CASH_AND_CASH_EQUIVALENTS = (
-        "CASH_AND_CASH_EQUIVALENTS"
-    )
+    # ---------- Balance Sheet ----------
 
-    SHORT_TERM_INVESTMENTS = (
-        "SHORT_TERM_INVESTMENTS"
-    )
+    CASH_AND_EQUIVALENTS = "cash_and_equivalents"
 
-    TRADE_RECEIVABLES = "TRADE_RECEIVABLES"
+    ACCOUNTS_RECEIVABLE = "accounts_receivable"
 
-    INVENTORIES = "INVENTORIES"
+    INVENTORY = "inventory"
 
-    OTHER_CURRENT_ASSETS = (
-        "OTHER_CURRENT_ASSETS"
-    )
+    OTHER_CURRENT_ASSETS = "other_current_assets"
 
-    PROPERTY_PLANT_AND_EQUIPMENT = (
-        "PROPERTY_PLANT_AND_EQUIPMENT"
-    )
+    PROPERTY_PLANT_EQUIPMENT = "property_plant_equipment"
 
-    RIGHT_OF_USE_ASSETS = (
-        "RIGHT_OF_USE_ASSETS"
-    )
+    INTANGIBLE_ASSETS = "intangible_assets"
 
-    INTANGIBLE_ASSETS = (
-        "INTANGIBLE_ASSETS"
-    )
+    INVESTMENTS = "investments"
 
-    GOODWILL = "GOODWILL"
+    TOTAL_ASSETS = "total_assets"
 
-    INVESTMENT_PROPERTY = (
-        "INVESTMENT_PROPERTY"
-    )
+    ACCOUNTS_PAYABLE = "accounts_payable"
 
-    LONG_TERM_INVESTMENTS = (
-        "LONG_TERM_INVESTMENTS"
-    )
+    SHORT_TERM_DEBT = "short_term_debt"
 
-    DEFERRED_TAX_ASSETS = (
-        "DEFERRED_TAX_ASSETS"
-    )
+    OTHER_CURRENT_LIABILITIES = "other_current_liabilities"
 
-    OTHER_NON_CURRENT_ASSETS = (
-        "OTHER_NON_CURRENT_ASSETS"
-    )
+    LONG_TERM_DEBT = "long_term_debt"
 
-    TOTAL_ASSETS = "TOTAL_ASSETS"
+    OTHER_NON_CURRENT_LIABILITIES = "other_non_current_liabilities"
 
-    # ------------------------------------------------------------------
-    # Balance Sheet - Equity
-    # ------------------------------------------------------------------
+    TOTAL_LIABILITIES = "total_liabilities"
 
-    SHARE_CAPITAL = "SHARE_CAPITAL"
+    SHARE_CAPITAL = "share_capital"
 
-    OTHER_EQUITY = "OTHER_EQUITY"
+    RETAINED_EARNINGS = "retained_earnings"
 
-    RETAINED_EARNINGS = (
-        "RETAINED_EARNINGS"
-    )
+    TOTAL_EQUITY = "total_equity"
 
-    TOTAL_EQUITY = "TOTAL_EQUITY"
+    # ---------- Cash Flow ----------
 
-    # ------------------------------------------------------------------
-    # Balance Sheet - Liabilities
-    # ------------------------------------------------------------------
+    OPERATING_CASH_FLOW = "operating_cash_flow"
 
-    SHORT_TERM_BORROWINGS = (
-        "SHORT_TERM_BORROWINGS"
-    )
+    CAPITAL_EXPENDITURE = "capital_expenditure"
 
-    LONG_TERM_BORROWINGS = (
-        "LONG_TERM_BORROWINGS"
-    )
+    FREE_CASH_FLOW = "free_cash_flow"
 
-    LEASE_LIABILITIES = (
-        "LEASE_LIABILITIES"
-    )
+    INVESTING_CASH_FLOW = "investing_cash_flow"
 
-    TRADE_PAYABLES = "TRADE_PAYABLES"
+    FINANCING_CASH_FLOW = "financing_cash_flow"
 
-    PROVISIONS = "PROVISIONS"
+    NET_CHANGE_IN_CASH = "net_change_in_cash"
 
-    DEFERRED_TAX_LIABILITIES = (
-        "DEFERRED_TAX_LIABILITIES"
-    )
+    # ---------- Misc ----------
 
-    OTHER_CURRENT_LIABILITIES = (
-        "OTHER_CURRENT_LIABILITIES"
-    )
+    UNKNOWN = "unknown"
 
-    OTHER_NON_CURRENT_LIABILITIES = (
-        "OTHER_NON_CURRENT_LIABILITIES"
-    )
-
-    TOTAL_LIABILITIES = (
-        "TOTAL_LIABILITIES"
-    )
-
-    TOTAL_EQUITY_AND_LIABILITIES = (
-        "TOTAL_EQUITY_AND_LIABILITIES"
-    )
-    
+    @property
+    def display_name(self) -> str:
+        """Return a human-readable name."""
+        return self.value.replace("_", " ").title()

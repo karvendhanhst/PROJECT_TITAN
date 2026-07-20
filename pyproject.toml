@@ -7,18 +7,18 @@ name = "project-titan"
 version = "1.0.0"
 description = "Institutional Grade Equity Research and Valuation Platform"
 readme = "README.md"
-requires-python = ">=3.11"
-license = { text = "Proprietary" }
+requires-python = ">=3.14"
 
 authors = [
     { name = "Project Titan Team" }
 ]
 
+license = { text = "Proprietary" }
+
 keywords = [
     "DCF",
     "Valuation",
     "Equity Research",
-    "Financial Modeling",
     "Finance",
     "Investment",
     "Stocks"
@@ -27,9 +27,8 @@ keywords = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
-    "Operating System :: OS Independent",
-    "Intended Audience :: Financial and Insurance Industry"
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent"
 ]
 
 dependencies = [
@@ -43,8 +42,15 @@ dependencies = [
     "requests>=2.32",
     "python-docx>=1.1",
     "reportlab>=4.2",
-    "pydantic>=2.10",
-    "pytest>=8.3"
+    "pydantic>=2.10"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.12",
+    "mypy>=1.17"
 ]
 
 [tool.setuptools]
@@ -54,16 +60,19 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "python", "src", "."]
+testpaths = ["tests"]
 python_files = ["test_*.py"]
-pythonpath = ["src"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
 
-[tool.black]
+[tool.ruff]
 line-length = 88
+target-version = "py314"
 
-[tool.isort]
-profile = "black"
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.14"
 ignore_missing_imports = true
+strict = false
