@@ -1,3 +1,9 @@
+from titan.common.results.validation_result import ValidationResult
+from titan.common.results.validation import (
+    ValidationIssue,
+    ValidationSeverity,
+)
+
 def test_valid_result():
     result = ValidationResult()
 

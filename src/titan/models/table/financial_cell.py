@@ -1,3 +1,8 @@
+"""
+Project Titan
+Financial Cell
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -6,7 +11,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True, slots=True)
 class FinancialCell:
     """
-    Represents a single table cell.
+    Represents a single cell in a financial table.
     """
 
     value: str

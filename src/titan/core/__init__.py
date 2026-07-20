@@ -12,9 +12,15 @@ from .exceptions import (
 )
 
 from .enums import (
-    DiscountConvention,
+    ForecastScenario,
     TerminalValueMethod,
-    ForecastMethod,
+    Recommendation,
+    FinancialStatementType,
+    Exchange,
+    Currency,
+    DataProvider,
+    CompanySize,
+    ReportFormat,
 )
 
 __all__ = [
@@ -24,7 +30,13 @@ __all__ = [
     "PipelineError",
     "DataError",
     "ConfigurationError",
-    "DiscountConvention",
+    "ForecastScenario",
     "TerminalValueMethod",
-    "ForecastMethod",
+    "Recommendation",
+    "FinancialStatementType",
+    "Exchange",
+    "Currency",
+    "DataProvider",
+    "CompanySize",
+    "ReportFormat",
 ]

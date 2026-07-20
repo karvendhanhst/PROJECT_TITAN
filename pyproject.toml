@@ -32,17 +32,18 @@ classifiers = [
 ]
 
 dependencies = [
-    "pandas>=2.2",
-    "numpy>=2.0",
-    "openpyxl>=3.1",
-    "xlsxwriter>=3.2",
-    "matplotlib>=3.9",
-    "scipy>=1.14",
+    "numpy>=2.0,<3.0",
+    "pandas>=2.2,<3.0",
+    "scipy>=1.14,<2.0",
+    "matplotlib>=3.9,<4.0",
+    "openpyxl>=3.1,<4.0",
+    "xlsxwriter>=3.2,<4.0",
     "yfinance>=0.2.60",
     "requests>=2.32",
     "python-docx>=1.1",
     "reportlab>=4.2",
-    "pydantic>=2.10"
+    "pydantic>=2.10,<3.0",
+    "pdfplumber>=0.11,<1.0"
 ]
 
 [project.optional-dependencies]
@@ -54,25 +55,45 @@ dev = [
 ]
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+package-dir = { "" = "src" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["titan*"]
 
 [tool.pytest.ini_options]
+minversion = "8.0"
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
+addopts = "-ra"
 
 [tool.ruff]
-line-length = 88
+line-length = 100
 target-version = "py314"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP"]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+]
+
+ignore = []
 
 [tool.mypy]
 python_version = "3.14"
 ignore_missing_imports = true
 strict = false
+warn_return_any = true
+warn_unused_configs = true
+check_untyped_defs = true
+
+[tool.coverage.run]
+source = ["src/titan"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

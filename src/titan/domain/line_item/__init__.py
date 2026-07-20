@@ -1,0 +1,3 @@
+"""
+Line item domain package.
+"""

@@ -1,135 +1,83 @@
 """
-Project Titan - Financial Table Cleaner.
+===========================================================
+Project Titan
+Table Cleaner
+===========================================================
 
-Cleans extracted financial tables by removing extraction artefacts while
-preserving the financial meaning of the data.
+Utilities for cleaning extracted financial tables.
 
-This module NEVER:
-- Parses numeric values
-- Maps financial accounts
-- Changes table structure
-- Performs financial validation
+Features
+--------
+- Trim whitespace
+- Collapse repeated spaces
+- Remove note references like "(Note 4)"
+- Remove empty rows
+- Preserve immutability (returns a new FinancialTable)
 """
 
 from __future__ import annotations
 
-import logging
 import re
 
 from titan.models.table.financial_cell import FinancialCell
 from titan.models.table.financial_row import FinancialRow
 from titan.models.table.financial_table import FinancialTable
 
-logger = logging.getLogger(__name__)
-
 
 class TableCleaner:
     """
-    Cleans FinancialTable objects.
-
-    Responsibilities
-    ----------------
-    - Trim whitespace
-    - Collapse repeated whitespace
-    - Remove note references
-    - Remove empty rows
+    Cleans extracted financial tables.
     """
 
-    _MULTISPACE_PATTERN = re.compile(r"\s+")
-    _NOTE_PATTERN = re.compile(
-        r"\s*\((?:note\s*)?\d+[a-zA-Z]?\)",
-        re.IGNORECASE,
-    )
+    _NOTE_PATTERN = re.compile(r"\s*\(Note\s+\d+[A-Za-z]?\)", re.IGNORECASE)
+    _SPACE_PATTERN = re.compile(r"\s+")
 
-    def clean(
-        self,
-        table: FinancialTable,
-    ) -> FinancialTable:
+    def clean(self, table: FinancialTable) -> FinancialTable:
         """
-        Return a cleaned copy of the financial table.
-
-        Parameters
-        ----------
-        table:
-            Financial table to clean.
-
-        Returns
-        -------
-        FinancialTable
-            New cleaned table.
+        Clean a FinancialTable and return a new instance.
         """
-
-        logger.debug(
-            "Cleaning table from page %s",
-            table.page_number,
-        )
 
         cleaned_rows: list[FinancialRow] = []
 
         for row in table.rows:
+            cleaned_cells = []
 
-            cleaned_row = self._clean_row(row)
+            for cell in row.cells:
+                value = self._clean_text(cell.value)
 
-            if self._is_empty_row(cleaned_row):
+                cleaned_cells.append(
+                    FinancialCell(
+                        value=value,
+                        row=cell.row,
+                        column=cell.column,
+                    )
+                )
+
+            # Skip rows where every cell is empty
+            if all(cell.value == "" for cell in cleaned_cells):
                 continue
 
-            cleaned_rows.append(cleaned_row)
-
-        logger.debug(
-            "Finished cleaning table. Original rows=%d Cleaned rows=%d",
-            len(table.rows),
-            len(cleaned_rows),
-        )
+            cleaned_rows.append(
+                FinancialRow(cells=tuple(cleaned_cells))
+            )
 
         return FinancialTable(
             page_number=table.page_number,
             rows=tuple(cleaned_rows),
         )
 
-    def _clean_row(
-        self,
-        row: FinancialRow,
-    ) -> FinancialRow:
+    def _clean_text(self, text: str) -> str:
+        """
+        Clean a single cell value.
+        """
 
-        cleaned_cells = tuple(
-            self._clean_cell(cell)
-            for cell in row.cells
-        )
-
-        return FinancialRow(cells=cleaned_cells)
-
-    def _clean_cell(
-        self,
-        cell: FinancialCell,
-    ) -> FinancialCell:
-
-        cleaned_value = self._clean_text(cell.value)
-
-        return FinancialCell(
-            value=cleaned_value,
-            row=cell.row,
-            column=cell.column,
-        )
-
-    def _clean_text(
-        self,
-        text: str,
-    ) -> str:
+        if not text:
+            return ""
 
         text = text.strip()
 
         text = self._NOTE_PATTERN.sub("", text)
 
-        text = self._MULTISPACE_PATTERN.sub(" ", text)
+        text = self._SPACE_PATTERN.sub(" ", text)
 
         return text.strip()
-
-    @staticmethod
-    def _is_empty_row(
-        row: FinancialRow,
-    ) -> bool:
-
-        return all(
-            cell.value == ""
-            for cell in row.cells
-        )
